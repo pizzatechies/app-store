@@ -1,0 +1,162 @@
+# Pizza Technologies App Store
+
+The home for every app, platform and system Pizza Technologies has built, and every one still to come.
+
+**Live at:** https://apps.pizzatechnologies.dpdns.org (once deployed; see [Going live](#going-live))
+**Main site:** https://pizzatechnologies.dpdns.org
+
+It is a static site: plain HTML, CSS and JavaScript with no build step. It runs on GitHub Pages,
+like the main site. Everything in the store comes from one file, [`data/apps.json`](data/apps.json),
+so adding or updating an app means editing that file and nothing else.
+
+## What's in it
+
+- **Home:** a featured carousel, live counts, category and status filters, sorting, and shelves for
+  *Live now*, *Try the previews* and *In the oven*.
+- **Search** across names, descriptions, features and tags (press `/` to jump to it).
+- **A page for every app** at `#/app/<id>`: screenshots with a full-screen viewer, description,
+  feature list, details, and buttons to open the app, try the demo, share it, or message us on WhatsApp.
+- **WhatsApp calls to action** that fit the app's status: *Notify me* for apps in the oven,
+  *Get early access* for previews, *Deploy for me* for systems ready to deploy, or your own wording.
+- **Generated app icons:** every app gets a gold monogram icon from its name, so no artwork is needed.
+- **Installable and offline-ready:** visitors can add the store to their phone's home screen.
+- **Short links:** `apps.pizzatechnologies.dpdns.org/app/tenantflex` opens TenantFlex's page.
+
+## Adding an app
+
+Add an entry to the `apps` list in `data/apps.json`. Only the first five fields are required:
+
+```json
+{
+  "id": "my-new-app",
+  "name": "My New App",
+  "tagline": "One sentence that sells it.",
+  "category": "systems",
+  "status": "coming",
+
+  "kind": "Logistics · Tracking",
+  "statusNote": "Launching in March",
+  "featured": false,
+  "accent": "#e0b25a",
+  "description": "A paragraph about what it is and who it is for.",
+  "features": ["What it does, one line each", "Another thing it does"],
+  "tags": ["M-Pesa", "Mobile"],
+  "platforms": ["Web", "Android"],
+  "links": [
+    { "label": "Open the app", "url": "https://example.com/" },
+    { "label": "Website", "url": "https://example.com/about" }
+  ],
+  "screenshots": [
+    { "src": "assets/img/shots/my-new-app-desktop.jpg", "alt": "Home screen", "kind": "desktop" },
+    { "src": "assets/img/shots/my-new-app-phone.jpg", "alt": "On a phone", "kind": "phone" }
+  ],
+  "cta": { "label": "Book a demo", "message": "Hello Pizza Technologies, I'd like a demo of My New App." }
+}
+```
+
+Then check it and publish:
+
+```bash
+node scripts/validate.mjs
+```
+
+```bash
+git add -A && git commit -m "Add My New App" && git push
+```
+
+GitHub also runs the same check on every push.
+
+### Fields
+
+| Field | Required | What it does |
+|---|---|---|
+| `id` | yes | Lowercase with dashes. Becomes the page address `#/app/<id>`. Don't change it once shared. |
+| `name`, `tagline` | yes | Shown on cards and the app page. |
+| `category` | yes | One of the `id`s in the `categories` list at the top of the file. Add new categories there. |
+| `status` | yes | `live`, `preview` (demo or preview available), `ready` (built, ready to deploy), `development`, or `coming`. |
+| `statusLabel` | | Replaces the status text, e.g. `"Published"` for games. |
+| `statusNote` | | Extra detail next to the status, e.g. `"Launching soon"`. |
+| `featured` | | `true` puts it in the home-page carousel. |
+| `kind` | | Small label above the name, e.g. `"Fintech · AI"`. |
+| `accent` | | Hex colour that tints the icon and highlights. |
+| `icon` | | Path to real artwork (square image) instead of the generated monogram. |
+| `monogram` | | Override the 1–2 letters on the generated icon. |
+| `description`, `features`, `tags`, `platforms` | | Shown on the app page. Tags are clickable searches. |
+| `links` | | Buttons. The first one is the main button and powers the card's *Open*/*Preview* button. |
+| `screenshots` | | Shown in the gallery. `kind` is `desktop` (16:10) or `phone` (tall). |
+| `cta` | | Custom WhatsApp button: `label` and the pre-filled `message`. |
+| `hidden` | | `true` keeps the entry in the file but out of the store. |
+
+Order matters: apps appear in the order they are listed (featured ones first when sorting by *Featured*).
+
+### Screenshots
+
+Save JPEGs in `assets/img/shots/`. Desktop shots at 1280×800 and phone shots at about 390×780
+work best. Keep each under about 150 KB.
+
+### Hosting an app in this repo
+
+Static web apps can live inside the store at `apps/<id>/`. See [`apps/README.md`](apps/README.md).
+
+## Changing contacts and links
+
+Edit [`assets/js/config.js`](assets/js/config.js): WhatsApp number, email, the main site's address
+and the store's own address.
+
+## Running it locally
+
+The store loads `data/apps.json`, so open it through a local web server rather than double-clicking `index.html`:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then visit http://localhost:8000.
+
+## Going live
+
+The store is set up for **apps.pizzatechnologies.dpdns.org** (the `CNAME` file holds that name).
+
+1. **Turn on GitHub Pages.** In this repo on GitHub, open *Settings → Pages*. Under *Build and deployment*,
+   set *Source* to *Deploy from a branch*, pick the `main` branch and the `/ (root)` folder, and save.
+2. **Point the subdomain at GitHub.** Your domain's DNS is run by DigitalPlat (`dns1.digitalplat.org`).
+   In the DigitalPlat dashboard for `pizzatechnologies.dpdns.org`, add a record:
+
+   | Type | Name | Value |
+   |---|---|---|
+   | CNAME | `apps` | `pizzatechies.github.io` |
+
+3. Back in *Settings → Pages*, check the custom domain reads `apps.pizzatechnologies.dpdns.org`.
+   Once the DNS check passes (minutes to a few hours), tick **Enforce HTTPS**.
+
+To use a different address, such as `store.pizzatechnologies.dpdns.org`, change the `CNAME` file, the
+DNS record name, `storeUrl` in `assets/js/config.js`, and the `canonical`/`og:` addresses in `index.html`.
+
+### Linking from the main site
+
+Add the store to the main site's navigation and portfolio, for example:
+
+```html
+<a href="https://apps.pizzatechnologies.dpdns.org/">App Store</a>
+```
+
+```html
+<a class="btn btn-primary" href="https://apps.pizzatechnologies.dpdns.org/">Browse all our apps</a>
+```
+
+## Project layout
+
+```
+index.html              page shell, header and footer
+data/apps.json          the catalogue: every app and category
+assets/js/config.js     contacts, links and status names
+assets/js/store.js      routing, search, filters and pages
+assets/js/icons.js      generated app icons and interface icons
+assets/css/store.css    styles (same palette and fonts as the main site)
+assets/img/             logo, icons, share image and screenshots
+apps/                   static apps hosted inside the store
+sw.js, manifest.webmanifest   install and offline support
+404.html                sends short links like /app/<id> to the right page
+scripts/validate.mjs    checks data/apps.json
+CNAME                   the custom domain for GitHub Pages
+```

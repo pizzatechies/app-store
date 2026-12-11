@@ -82,7 +82,7 @@ GitHub also runs the same check on every push.
 | `icon` | | Path to real artwork (square image) instead of the generated monogram. |
 | `monogram` | | Override the 1–2 letters on the generated icon. |
 | `description`, `features`, `tags`, `platforms` | | Shown on the app page. Tags are clickable searches. |
-| `links` | | Buttons. The first one is the main button and powers the card's *Open*/*Preview* button. |
+| `links` | | Buttons. The first one is the main button and powers the card's *Open*/*Preview* button. Add `"short": "Get"` to a link to change that card button's word. |
 | `screenshots` | | Shown in the gallery. `kind` is `desktop` (16:10) or `phone` (tall). |
 | `cta` | | Custom WhatsApp button: `label` and the pre-filled `message`. |
 | `hidden` | | `true` keeps the entry in the file but out of the store. |

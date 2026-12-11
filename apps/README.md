@@ -12,17 +12,17 @@ https://apps.pizzatechnologies.dpdns.org/apps/<app-id>/
 
 1. Build the app so it uses **relative paths**. For example, with Vite set `base: './'`;
    with Flutter run `flutter build web --base-href /apps/<app-id>/`.
-2. Copy the build output into a folder here named after the app's `id`, for example `apps/pizza-stack/`.
+2. Copy the build output into a folder here named after the app's `id`, for example `apps/my-game/`.
    It must contain an `index.html`.
 3. In `data/apps.json`, point the app's first link at the folder:
 
    ```json
    "links": [
-     { "label": "Play now", "url": "apps/pizza-stack/" }
+     { "label": "Play now", "url": "apps/my-game/" }
    ]
    ```
 
-4. Run `node scripts/validate.mjs`. It checks that `apps/pizza-stack/index.html` exists.
+4. Run `node scripts/validate.mjs`. It checks that `apps/my-game/index.html` exists.
 5. Commit and push. GitHub Pages publishes it with the rest of the store.
 
 Hosted apps open in the same tab, at the store's address. Apps that need a server or database
